@@ -8994,7 +8994,7 @@ function fmtNum(n) {
 
 function getCopyrightLine() {
   const cfg = (typeof STATE !== 'undefined' && STATE.platformConfig) ? STATE.platformConfig : {};
-  const yr = String(cfg.copyright_year || '2026').trim() || '2026';
+  const yr = String(cfg.copyright_year || '2027').trim() || '2027';
   const note = String(cfg.copyright_notice || 'All rights reserved.').trim() || 'All rights reserved.';
   return `\u00A9 ${yr} Tribe \u00B7 Inkspace. ${note}`;
 }
@@ -9303,7 +9303,7 @@ const STATE = {
     algo_max_streak: 2,
     max_caption_len: 2000,
     welcome_banner: '',
-    copyright_year: '2026',
+    copyright_year: '2027',
     copyright_notice: 'All rights reserved.',
     ad_frequency: 6,
     ads_enabled: true,
@@ -16452,7 +16452,7 @@ function renderAdminPage() {
           <div class="field" style="margin-top:10px;"><label>Maintenance Banner Message</label><input id="pc-maint-msg" class="input" value="${esc(cfg.maintenance_msg || '')}" ${!canPlatform ? 'disabled' : ''}></div>
           <div class="field"><label>Home Welcome Banner (optional)</label><input id="pc-welcome" class="input" value="${esc(cfg.welcome_banner || '')}" placeholder="Leave empty to hide banner" ${!canPlatform ? 'disabled' : ''}></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
-            <div class="field"><label>Footer Copyright Year</label><input id="pc-copy-year" class="input" value="${esc(cfg.copyright_year || '2026')}" placeholder="2026" maxlength="20" ${!canPlatform ? 'disabled' : ''}></div>
+            <div class="field"><label>Footer Copyright Year</label><input id="pc-copy-year" class="input" value="${esc(cfg.copyright_year || '2027')}" placeholder="2027" maxlength="20" ${!canPlatform ? 'disabled' : ''}></div>
             <div class="field"><label>Footer Rights Notice</label><input id="pc-copy-notice" class="input" value="${esc(cfg.copyright_notice || 'All rights reserved.')}" placeholder="All rights reserved." maxlength="120" ${!canPlatform ? 'disabled' : ''}></div>
           </div>
           <div style="font-size:12px;color:var(--text-3);margin:-6px 0 12px;">Live footer preview: <strong>${esc(getCopyrightLine())}</strong></div>
@@ -23663,7 +23663,7 @@ async function handlePlatformConfigSave(e) {
     maintenance_mode: !!document.getElementById('pc-maint').checked,
     maintenance_msg: document.getElementById('pc-maint-msg').value.trim(),
     welcome_banner: document.getElementById('pc-welcome').value.trim(),
-    copyright_year: copyYrEl ? (copyYrEl.value.trim() || '2026') : (STATE.platformConfig.copyright_year || '2026'),
+    copyright_year: copyYrEl ? (copyYrEl.value.trim() || '2027') : (STATE.platformConfig.copyright_year || '2027'),
     copyright_notice: copyNoteEl ? (copyNoteEl.value.trim() || 'All rights reserved.') : (STATE.platformConfig.copyright_notice || 'All rights reserved.'),
     max_caption_len: Math.max(100, Math.min(5000, Number(document.getElementById('pc-caplen').value) || 2000)),
     default_feed_mode: document.getElementById('pc-feedmode').value,
